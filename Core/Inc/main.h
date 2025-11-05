@@ -75,6 +75,8 @@ void Error_Handler(void);
 #define ec11_Key_GPIO_Port GPIOA
 #define dht11_Pin GPIO_PIN_15
 #define dht11_GPIO_Port GPIOA
+#define TEST_QPC_Pin GPIO_PIN_4
+#define TEST_QPC_GPIO_Port GPIOB
 #define spi_blk_Pin GPIO_PIN_6
 #define spi_blk_GPIO_Port GPIOB
 #define spi_dc_Pin GPIO_PIN_7

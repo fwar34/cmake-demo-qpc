@@ -51,3 +51,4 @@ void UartPrint(const char *msg, uint32_t msgLen);
 #endif
 
 #endif /* __USART_H__ */
+

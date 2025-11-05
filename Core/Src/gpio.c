@@ -57,6 +57,9 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(TEST_QPC_GPIO_Port, TEST_QPC_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, spi_blk_Pin|spi_dc_Pin|spi_res_Pin|spi_cs_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin : led0_Pin */
@@ -91,19 +94,19 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(dht11_GPIO_Port, &GPIO_InitStruct);
 
+  /*Configure GPIO pins : TEST_QPC_Pin spi_dc_Pin spi_res_Pin spi_cs_Pin */
+  GPIO_InitStruct.Pin = TEST_QPC_Pin|spi_dc_Pin|spi_res_Pin|spi_cs_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
   /*Configure GPIO pin : spi_blk_Pin */
   GPIO_InitStruct.Pin = spi_blk_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(spi_blk_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : spi_dc_Pin spi_res_Pin spi_cs_Pin */
-  GPIO_InitStruct.Pin = spi_dc_Pin|spi_res_Pin|spi_cs_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
 }
 
